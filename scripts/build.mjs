@@ -21,8 +21,10 @@ async function readJson(file) {
 
 async function loadSource(name) {
   const cache = path.join(root, "data", "cache", `${name}.json`)
+  const committed = path.join(root, "data", `${name}.json`)
   const sample = path.join(root, "data", "sample", `${name}.json`)
   if (await exists(cache)) return unwrapFile(await readJson(cache))
+  if (await exists(committed)) return unwrapFile(await readJson(committed))
   if (await exists(sample)) return unwrapFile(await readJson(sample))
   return { generated_at: null, items: [] }
 }
@@ -46,7 +48,7 @@ function mediaFiles(items) {
           continue
         }
         if (!entry || typeof entry !== "object") continue
-        for (const key of ["src", "url", "video_url", "local_path"]) {
+        for (const key of ["src", "url", "poster", "video_url", "local_path"]) {
           const local = localMediaPath(entry[key])
           if (local) files.add(local)
         }
@@ -87,7 +89,12 @@ const visible = withLikes(
   likeLimit,
 )
 const bookmarkIds = new Set(bookmarkItems.map((item) => item.id))
-const likeIds = new Set(visible.filter((item) => item.source === "like").map((item) => item.id))
+const likeCandidateIds = new Set(likes.items.map((item, index) => normalizeItem(item, "like", index).id))
+const likeIds = new Set(
+  visible
+    .filter((item) => likeCandidateIds.has(item.id) && !bookmarkIds.has(item.id))
+    .map((item) => item.id),
+)
 
 function keep(items, source, ids) {
   return items.filter((item, index) => ids.has(normalizeItem(item, source, index).id))

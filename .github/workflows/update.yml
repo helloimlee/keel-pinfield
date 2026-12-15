@@ -1,10 +1,9 @@
 name: Update Pinfield
 
 on:
-  schedule:
-    # Keep this in sync with "schedule" in pinfield.config.json.
-    # Default: every day at 12:00 UTC.
-    - cron: "0 12 * * *"
+  push:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -26,15 +25,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Fetch bookmarks and likes
-        run: npm run fetch
-        env:
-          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
-          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
-          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
-          X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
-          X_USER_ID: ${{ secrets.X_USER_ID }}
-          X_HANDLE: ${{ secrets.X_HANDLE }}
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -50,7 +50,10 @@ function motionOf(type) {
 
 function videoUrlOf(entry) {
   const rawVideo = String(entry.video_url || "")
-  if (rawVideo.startsWith("media/sample/") && !rawVideo.includes("..")) return rawVideo
+  if (!rawVideo.includes("..") && !rawVideo.includes("\\")) {
+    const local = rawVideo.replace(/^\//, "")
+    if (local.startsWith("media/sample/") || local.startsWith("media/threads/")) return local
+  }
   const safe = safeHttpUrl(rawVideo)
   if (!safe) return ""
   try {
@@ -70,8 +73,11 @@ function mediaFromRaw(raw, source) {
     const entry = remote[index]
     const localPath = typeof local[index] === "string" ? local[index] : ""
     if (entry && typeof entry === "object") {
-      const preferred = localSrc(entry.src || localPath || "")
-      const remoteUrl = source === "x" || source === "like" ? pbs(entry.url || "", "large") : ""
+      const posterField = typeof entry.poster === "string" ? entry.poster : ""
+      const urlField = typeof entry.url === "string" ? entry.url : ""
+      const preferred = localSrc(entry.src || localPath || "") || localSrc(urlField) || localSrc(posterField)
+      const remoteStill = [urlField, posterField].find((value) => /^https?:/i.test(value)) || ""
+      const remoteUrl = source === "x" || source === "like" ? pbs(remoteStill, "large") : ""
       const motion = motionOf(entry.type || "")
       const src = preferred || remoteUrl
       const videoUrl = motion ? videoUrlOf(entry) : ""
@@ -80,7 +86,7 @@ function mediaFromRaw(raw, source) {
         type: entry.type || "photo",
         motion,
         src,
-        srcset: remoteUrl ? pbsSrcset(entry.url) : "",
+        srcset: remoteUrl ? pbsSrcset(remoteStill) : "",
         videoUrl,
         width: Number(entry.width) || 0,
         height: Number(entry.height) || 0,
