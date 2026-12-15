@@ -12,6 +12,10 @@ test("prefills URLs or shared text for both platforms, deduped without trackers"
 test("ignores ordinary page anchors and malformed or unsupported input", () => {
   assert.equal(readShareFragment("#board"), null)
   assert.deepEqual(readShareFragment("#save=%E0%A4%A"), [])
-  assert.deepEqual(readShareFragment(fragment("https://threads.com/share/token https://threads.com.evil.test/@a/post/x javascript:alert(1)")), [])
+  assert.deepEqual(readShareFragment(fragment("https://threads.com.evil.test/@a/post/x javascript:alert(1)")), [])
   assert.deepEqual(readShareFragment("#save=" + "x".repeat(12000)), [])
+})
+
+test("retains opaque Threads shares without resolving or exposing tracking", () => {
+  assert.deepEqual(readShareFragment(fragment("https://threads.com/share/_ref?igsh=tracker https://www.threads.net/share/_ref/")), ["https://www.threads.com/share/_ref"])
 })
