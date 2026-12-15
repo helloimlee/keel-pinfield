@@ -388,6 +388,48 @@ html[data-theme="dark"] .cell .media-frame.is-broken {
   opacity: 0;
 }
 
+.play {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 50%;
+  width: 56px;
+  height: 56px;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--outremer);
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(9, 24, 61, 0.28);
+  cursor: pointer;
+}
+
+html[data-theme="dark"] .play {
+  background: #eef6ff;
+  color: #161616;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+.play svg {
+  width: 18px;
+  height: 18px;
+  margin-left: 3px;
+  fill: currentColor;
+}
+
+.play:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.media-frame.is-playing .play,
+.media-frame.is-broken .play {
+  display: none;
+}
+
 .media-frame.is-loading::after {
   content: "";
   position: absolute;

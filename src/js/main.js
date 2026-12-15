@@ -2,7 +2,6 @@ import { clearStoredLayout, mountBoard } from "./board.js"
 import { mountFullscreen } from "./fullscreen.js"
 import { paintMark } from "./mark.js"
 import { mergeItems, normalizeItem, unwrapFile, withLikes } from "./normalize.js"
-import { applyPlayback } from "./render.js"
 import { applyAppearance, configureSettings, mountSettings, readSettings, syncMotionClass, visibleItem } from "./settings.js"
 import { formatUpdateStamp } from "./text.js"
 import { classifyItem } from "./themes.js"
@@ -30,7 +29,6 @@ const FALLBACK_LABELS = {
   sources: "Sources",
   sourceX: "X",
   sourceThreads: "Threads",
-  autoplay: "Autoplay videos and GIFs",
   reduceMotion: "Reduce animations",
   resetLayout: "Reset layout",
   resetConfirm: "Clear saved positions and sizes?",
@@ -204,7 +202,6 @@ function watchSettings() {
       const filterChanged = next.showLikes !== previous.showLikes || next.showX !== previous.showX || next.showThreads !== previous.showThreads
       previous = next
       if (filterChanged) showBoard()
-      else applyPlayback(viewport.querySelector(".world"))
     },
     onReset() {
       if (!mounted) clearStoredLayout()

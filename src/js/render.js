@@ -1,6 +1,5 @@
 import { rowPlan } from "./layout.js"
 import { accessLabel } from "./normalize.js"
-import { motionReduced, readSettings } from "./settings.js"
 
 function externalLinkReady(href) {
   return Boolean(href)
@@ -59,10 +58,50 @@ function frameStill(img) {
   return frame
 }
 
+function playIcon() {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg")
+  svg.setAttribute("viewBox", "0 0 24 24")
+  svg.setAttribute("aria-hidden", "true")
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path")
+  path.setAttribute("d", "M8.5 6.8v10.4L18 12 8.5 6.8Z")
+  svg.appendChild(path)
+  return svg
+}
+
+function startVideo(video, button) {
+  if (!video.getAttribute("src") && video.dataset.src) video.src = video.dataset.src
+  video.controls = true
+  const frame = button.closest(".media-frame")
+  if (frame) frame.classList.add("is-playing")
+  button.hidden = true
+  const play = video.play()
+  if (!play) return
+  play.catch(() => {
+    button.hidden = false
+    video.controls = false
+    if (frame) frame.classList.remove("is-playing")
+  })
+}
+
+function playButton(video) {
+  const button = document.createElement("button")
+  button.type = "button"
+  button.className = "play"
+  button.setAttribute("aria-label", "Play")
+  button.appendChild(playIcon())
+  button.addEventListener("click", (event) => {
+    event.preventDefault()
+    event.stopPropagation()
+    startVideo(video, button)
+  })
+  return button
+}
+
 function frameVideo(video) {
   const frame = document.createElement("div")
   frame.className = "media-frame"
   frame.appendChild(video)
+  if (video.dataset.motion !== "gif") frame.appendChild(playButton(video))
   video.addEventListener("error", () => markBroken(frame, video))
   return frame
 }
@@ -86,7 +125,6 @@ function renderVideo(media, label) {
   video.className = "motion"
   video.playsInline = true
   video.setAttribute("playsinline", "")
-  video.preload = "none"
   video.referrerPolicy = "no-referrer"
   video.dataset.src = media.videoUrl
   video.dataset.motion = media.motion
@@ -94,13 +132,17 @@ function renderVideo(media, label) {
   video.style.aspectRatio = ratioOf(media)
   video.setAttribute("aria-label", label)
   if (media.motion === "gif") {
+    video.preload = "none"
     video.muted = true
     video.defaultMuted = true
     video.loop = true
     video.setAttribute("muted", "")
     video.setAttribute("loop", "")
+  } else if (media.src) {
+    video.preload = "none"
   } else {
-    video.controls = true
+    video.preload = "metadata"
+    video.src = media.videoUrl
   }
   return video
 }
@@ -213,73 +255,26 @@ export function renderCard(item, eager) {
   return card
 }
 
-function canAutoplay() {
-  return readSettings().autoplay && !motionReduced()
-}
-
-function startPlayback(video) {
+function startGif(video) {
   if (!video.getAttribute("src") && video.dataset.src) video.src = video.dataset.src
-  if (video.dataset.motion !== "gif") video.muted = true
+  video.muted = true
+  video.defaultMuted = true
+  video.loop = true
   const play = video.play()
   if (play) play.catch(() => {})
 }
 
-export function applyPlayback(root) {
-  if (!root) return
-  const allow = canAutoplay()
-  for (const video of root.querySelectorAll("video")) {
-    if (!allow) {
-      video.pause()
-      continue
-    }
-    const rect = video.getBoundingClientRect()
-    const shown = rect.bottom > 80 && rect.top < window.innerHeight - 80
-    if (shown && video.paused) startPlayback(video)
-  }
-}
-
 export function installMotion(root) {
-  const videos = [...root.querySelectorAll("video[data-src]")]
-  if (!videos.length) return () => {}
+  const gifs = [...root.querySelectorAll('video[data-motion="gif"]')]
+  if (!gifs.length) return () => {}
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       const video = entry.target
-      const gif = video.dataset.motion === "gif"
       const shown = entry.isIntersecting && entry.intersectionRatio >= 0.35
-      if (!gif && entry.isIntersecting && !video.getAttribute("src") && video.dataset.src) {
-        video.src = video.dataset.src
-      }
-      if (!canAutoplay()) {
-        if (gif || video.muted) video.pause()
-        continue
-      }
-      if (gif && shown) startPlayback(video)
-      else if (gif) video.pause()
-      else if (entry.isIntersecting && video.paused) startPlayback(video)
-      else if (!entry.isIntersecting && video.muted) video.pause()
+      if (shown) startGif(video)
+      else video.pause()
     }
   }, { rootMargin: "200px 0px", threshold: [0, 0.35] })
-  for (const video of videos) {
-    observer.observe(video)
-    if (video.dataset.motion !== "gif") continue
-    video.addEventListener("click", () => {
-      if (!video.getAttribute("src") && video.dataset.src) video.src = video.dataset.src
-      if (video.paused) {
-        const play = video.play()
-        if (play) play.catch(() => {})
-      }
-    })
-    video.addEventListener("keydown", (event) => {
-      if (event.key !== "Enter" && event.key !== " ") return
-      event.preventDefault()
-      event.stopPropagation()
-      if (video.paused) {
-        const play = video.play()
-        if (play) play.catch(() => {})
-      } else {
-        video.pause()
-      }
-    })
-  }
+  for (const video of gifs) observer.observe(video)
   return () => observer.disconnect()
 }

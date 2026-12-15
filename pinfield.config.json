@@ -35,7 +35,6 @@
     "sources": "Sources",
     "sourceX": "X",
     "sourceThreads": "Threads",
-    "autoplay": "Autoplay videos and GIFs",
     "reduceMotion": "Reduce animations",
     "resetLayout": "Reset layout",
     "resetConfirm": "Clear saved positions and sizes?",

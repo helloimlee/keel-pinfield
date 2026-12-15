@@ -3,7 +3,6 @@ const DEFAULTS = {
   showLikes: true,
   showX: true,
   showThreads: true,
-  autoplay: true,
   reduceMotion: false,
 }
 
@@ -21,14 +20,15 @@ export function readSettings() {
     const stored = JSON.parse(localStorage.getItem(storageKey) || "null")
     if (!stored || typeof stored !== "object") return { ...DEFAULTS }
     const appearance = stored.appearance === "light" || stored.appearance === "dark" ? stored.appearance : "system"
-    return {
+    const next = {
       appearance,
       showLikes: stored.showLikes !== false,
       showX: stored.showX !== false,
       showThreads: stored.showThreads !== false,
-      autoplay: stored.autoplay !== false,
       reduceMotion: stored.reduceMotion === true,
     }
+    if (Object.prototype.hasOwnProperty.call(stored, "autoplay")) writeSettings(next)
+    return next
   } catch {
     return { ...DEFAULTS }
   }
@@ -78,7 +78,6 @@ export function mountSettings({ labels, onChange, onReset }) {
     sources: "Sources",
     sourceX: "X",
     sourceThreads: "Threads",
-    autoplay: "Autoplay videos and GIFs",
     reduceMotion: "Reduce animations",
     resetLayout: "Reset layout",
     resetConfirm: "Clear saved positions and sizes?",
@@ -133,7 +132,6 @@ export function mountSettings({ labels, onChange, onReset }) {
   sourceRow.append(sourceX.label, sourceThreads.label)
   sources.append(sourcesLegend, sourceRow)
 
-  const autoplay = checkRow(text.autoplay)
   const reduce = checkRow(text.reduceMotion)
 
   const reset = document.createElement("button")
@@ -154,7 +152,7 @@ export function mountSettings({ labels, onChange, onReset }) {
   confirmNo.textContent = text.resetNo
   confirm.append(confirmText, confirmYes, confirmNo)
 
-  panel.append(title, appearance, likes.label, sources, autoplay.label, reduce.label, reset, confirm)
+  panel.append(title, appearance, likes.label, sources, reduce.label, reset, confirm)
   document.body.appendChild(panel)
 
   function paint() {
@@ -167,7 +165,6 @@ export function mountSettings({ labels, onChange, onReset }) {
     likes.input.checked = settings.showLikes
     sourceX.input.checked = settings.showX
     sourceThreads.input.checked = settings.showThreads
-    autoplay.input.checked = settings.autoplay
     reduce.input.checked = settings.reduceMotion
   }
 
@@ -222,7 +219,6 @@ export function mountSettings({ labels, onChange, onReset }) {
   likes.input.addEventListener("change", () => commit({ showLikes: likes.input.checked }))
   sourceX.input.addEventListener("change", () => commit({ showX: sourceX.input.checked }))
   sourceThreads.input.addEventListener("change", () => commit({ showThreads: sourceThreads.input.checked }))
-  autoplay.input.addEventListener("change", () => commit({ autoplay: autoplay.input.checked }))
   reduce.input.addEventListener("change", () => commit({ reduceMotion: reduce.input.checked }))
   reset.addEventListener("click", () => {
     confirm.hidden = false
