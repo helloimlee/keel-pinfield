@@ -11,11 +11,16 @@ import {
   clampCardWidth,
   fannedPositions,
   mediaKind,
+  anyCardInView,
+  fitView,
   packMasonry,
   packSized,
   placeNew,
   resizeCard,
+  soundGroups,
+  soundStackStore,
   stackedPositions,
+  usablePosition,
   zoomAbout,
 } from "./layout.js"
 import { installMotion, renderCard } from "./render.js"
@@ -61,6 +66,7 @@ export function mountBoard(viewport, items, themeFile) {
   const zoomOut = document.querySelector("#zoom-out")
   const zoomIn = document.querySelector("#zoom-in")
   const reset = document.querySelector("#reset-layout")
+  const recenter = document.querySelector("#recenter")
   const arrange = document.querySelector("#auto-arrange")
   const sortType = document.querySelector("#sort-type")
   const stackTheme = document.querySelector("#stack-theme")
@@ -96,8 +102,66 @@ export function mountBoard(viewport, items, themeFile) {
     unlisten.push(() => target.removeEventListener(type, fn, options))
   }
 
+  function cardBoxes() {
+    const boxes = []
+    for (const id of ids) {
+      const pos = positions[id]
+      const card = nodes.get(id)
+      if (!pos || !card || !Number.isFinite(pos.x) || !Number.isFinite(pos.y)) continue
+      boxes.push({
+        x: pos.x,
+        y: pos.y,
+        w: card.offsetWidth || pos.w || cardWidth,
+        h: card.offsetHeight || 160,
+      })
+    }
+    return boxes
+  }
+
+  function cardsInView() {
+    const viewW = viewport.clientWidth
+    const viewH = viewport.clientHeight
+    if (viewW < 40 || viewH < 40) return true
+    return anyCardInView(cardBoxes(), panX, panY, zoom, viewW, viewH)
+  }
+
+  function syncRecenter() {
+    const button = document.querySelector("#recenter")
+    if (!button) return
+    button.hidden = !ids.length || cardsInView()
+  }
+
+  function focusCluster(boxes) {
+    if (boxes.length < 2) return boxes
+    const xs = boxes.map((box) => box.x).sort((a, b) => a - b)
+    const ys = boxes.map((box) => box.y).sort((a, b) => a - b)
+    const midX = xs[Math.floor(xs.length / 2)]
+    const midY = ys[Math.floor(ys.length / 2)]
+    const near = boxes.filter((box) => Math.abs(box.x - midX) < 1200 && Math.abs(box.y - midY) < 1200)
+    return near.length ? near : boxes
+  }
+
+  function recenterView() {
+    const viewW = viewport.clientWidth
+    const viewH = viewport.clientHeight
+    if (viewW < 40 || viewH < 40) return
+    const boxes = cardBoxes()
+    let next = fitView(boxes, viewW, viewH)
+    zoom = next.zoom
+    panX = next.panX
+    panY = next.panY
+    if (!cardsInView()) {
+      next = fitView(focusCluster(boxes), viewW, viewH)
+      zoom = next.zoom
+      panX = next.panX
+      panY = next.panY
+    }
+    applyView()
+  }
+
   function applyView() {
     world.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`
+    syncRecenter()
   }
 
   function widthOf(id) {
@@ -216,8 +280,18 @@ export function mountBoard(viewport, items, themeFile) {
     placeAll()
   }
 
+  function savedPositions(stored) {
+    const saved = {}
+    const source = stored.positions && typeof stored.positions === "object" ? stored.positions : {}
+    for (const [id, pos] of Object.entries(source)) {
+      if (usablePosition(pos)) saved[id] = pos
+    }
+    return saved
+  }
+
   function layoutFromStore(stored) {
-    const known = ids.some((id) => stored.positions[id])
+    const saved = savedPositions(stored)
+    const known = ids.some((id) => saved[id])
     if (!known) {
       layoutFresh()
       return
@@ -225,19 +299,21 @@ export function mountBoard(viewport, items, themeFile) {
     cardWidth = stored.cardWidth
     positions = {}
     for (const id of ids) {
-      const saved = stored.positions[id]
-      if (saved && Number.isFinite(saved.w)) positions[id] = { w: clampCardWidth(saved.w, cardWidth) }
+      const entry = saved[id]
+      if (entry && Number.isFinite(entry.w)) positions[id] = { w: clampCardWidth(entry.w, cardWidth) }
     }
     const sizes = measureSizes()
-    const missing = ids.some((id) => !stored.positions[id])
-    positions = placeNew(ids, sizes, stored.positions, PAD, ORIGIN_Y)
-    const view = stored.view || {}
+    const missing = ids.some((id) => !saved[id])
+    positions = placeNew(ids, sizes, saved, PAD, ORIGIN_Y)
+    const view = stored.view && typeof stored.view === "object" ? stored.view : {}
     zoom = clampZoom(Number(view.zoom) || 1)
-    panX = Number.isFinite(view.panX) ? view.panX : 0
-    panY = Number.isFinite(view.panY) ? view.panY : 0
+    panX = Number.isFinite(view.panX) && Math.abs(view.panX) <= 100000 ? view.panX : 0
+    panY = Number.isFinite(view.panY) && Math.abs(view.panY) <= 100000 ? view.panY : 0
     placeAll()
-    if (stored.stacks?.piles) restoreStacks(stored)
-    else if (!missing && Array.isArray(stored.groups)) showGroups(stored.groups)
+    const groups = soundGroups(stored.groups)
+    if (soundStackStore(stored.stacks)) restoreStacks(stored)
+    if (!stacks?.active && !missing && groups) showGroups(groups)
+    if (!cardsInView()) recenterView()
   }
 
   function viewFrame() {
@@ -390,13 +466,17 @@ export function mountBoard(viewport, items, themeFile) {
     const piles = {}
     for (const [theme, pile] of Object.entries(stored.stacks.piles)) {
       if (!pile || !Array.isArray(pile.ids)) continue
+      const x = Number(pile.x)
+      const y = Number(pile.y)
+      if (!Number.isFinite(x) || !Number.isFinite(y)) continue
+      if (Math.abs(x) > 20000 || Math.abs(y) > 20000) continue
       const members = pile.ids.filter((id) => positions[id])
       if (!members.length) continue
       piles[theme] = {
         theme,
-        label: pile.label || theme,
-        x: Number(pile.x) || 0,
-        y: Number(pile.y) || 0,
+        label: typeof pile.label === "string" && pile.label ? pile.label : theme,
+        x,
+        y,
         zBase: Number(pile.zBase) || 1,
         open: Boolean(pile.open),
         ids: members,
@@ -803,6 +883,10 @@ export function mountBoard(viewport, items, themeFile) {
   if (arrange) listen(arrange, "click", autoArrange)
   if (sortType) listen(sortType, "click", sortByMedia)
   if (stackTheme) listen(stackTheme, "click", stackByTheme)
+  if (recenter) listen(recenter, "click", () => {
+    recenterView()
+    persist()
+  })
   if (reset) listen(reset, "click", () => {
     try {
       localStorage.removeItem(STORE)

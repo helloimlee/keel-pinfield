@@ -1,8 +1,12 @@
 # Pinfield
 
+![Pinfield](docs/logo.svg)
+
 A white board for posts you saved. Drag the cards, pan and zoom the canvas, arrange them, sort them by media, or stack them by theme. Each visitor’s layout stays in their browser.
 
 ![Pinfield](docs/preview.png)
+
+Light mode uses the Pinfield palette: Nuit `#09183D` for text, Outremer `#173BF2` for accents, and Azur `#75A6FA`, Ciel `#B9DBFF`, and Givre `#EEF6FF` for quiet fills. The wordmark, headings, and interface labels use [Space Grotesk](src/fonts/OFL.txt) (SIL Open Font License). Post text stays in the system font at 15px. Dark mode keeps the neutral black board, cards, and text. In that theme the logo is Givre `#EEF6FF`. Set `"mark": "text"` in `pinfield.config.json` to show the text label instead of the logo.
 
 The published site only contains the posts that are on the board. Tokens and cookies stay out of the repository.
 

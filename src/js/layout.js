@@ -302,6 +302,75 @@ export function rowPlan(count) {
   return rows
 }
 
+export const POSITION_LIMIT = 20000
+
+export function usablePosition(saved) {
+  if (!saved || typeof saved !== "object") return false
+  if (!Number.isFinite(saved.x) || !Number.isFinite(saved.y)) return false
+  if (Math.abs(saved.x) > POSITION_LIMIT || Math.abs(saved.y) > POSITION_LIMIT) return false
+  if (saved.w != null && (!Number.isFinite(saved.w) || saved.w < MIN_CARD || saved.w > MAX_CARD)) return false
+  return true
+}
+
+export function soundGroups(groups) {
+  if (!Array.isArray(groups) || !groups.length) return null
+  const clean = []
+  for (const item of groups) {
+    if (!item || typeof item !== "object" || Array.isArray(item)) return null
+    if (typeof item.label !== "string" || !item.label.trim()) return null
+    const x = Number(item.x)
+    const y = Number(item.y)
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return null
+    if (Math.abs(x) > POSITION_LIMIT || Math.abs(y) > POSITION_LIMIT) return null
+    clean.push({ label: item.label, x, y })
+  }
+  return clean
+}
+
+export function soundStackStore(stacks) {
+  if (!stacks || typeof stacks !== "object" || Array.isArray(stacks)) return false
+  const piles = stacks.piles
+  return Boolean(piles && typeof piles === "object" && !Array.isArray(piles))
+}
+
+export function anyCardInView(cards, panX, panY, zoom, viewW, viewH, margin = 8) {
+  const scale = zoom || 1
+  for (const card of cards) {
+    if (!card) continue
+    const left = panX + card.x * scale
+    const top = panY + card.y * scale
+    const right = left + card.w * scale
+    const bottom = top + card.h * scale
+    if (right > margin && left < viewW - margin && bottom > margin && top < viewH - margin) return true
+  }
+  return false
+}
+
+export function fitView(cards, viewW, viewH) {
+  let minX = Infinity
+  let minY = Infinity
+  let maxX = -Infinity
+  let maxY = -Infinity
+  for (const card of cards) {
+    if (!card) continue
+    minX = Math.min(minX, card.x)
+    minY = Math.min(minY, card.y)
+    maxX = Math.max(maxX, card.x + card.w)
+    maxY = Math.max(maxY, card.y + card.h)
+  }
+  if (!Number.isFinite(minX)) return { zoom: 1, panX: 0, panY: 0 }
+  const width = Math.max(1, maxX - minX)
+  const height = Math.max(1, maxY - minY)
+  const availW = Math.max(80, viewW - 96)
+  const availH = Math.max(80, viewH - 96)
+  const zoom = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, Math.min(availW / width, availH / height, 1)))
+  return {
+    zoom,
+    panX: (viewW - width * zoom) / 2 - minX * zoom,
+    panY: (viewH - height * zoom) / 2 - minY * zoom,
+  }
+}
+
 export function zoomAbout(state, originX, originY, factor) {
   const next = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, state.zoom * factor))
   const worldX = (originX - state.panX) / state.zoom

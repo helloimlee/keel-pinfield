@@ -124,6 +124,7 @@ const board = {
 const ui = {
   title: config.title || "Pinfield",
   label: config.label || "Pinfield",
+  mark: config.mark === "text" ? "text" : "logo",
   description: config.description || "",
   labels: config.labels || {},
 }

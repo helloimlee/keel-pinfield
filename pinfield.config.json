@@ -1,6 +1,7 @@
 {
   "title": "Pinfield",
   "label": "Pinfield",
+  "mark": "logo",
   "description": "A quiet board of the posts you saved.",
   "xUserId": "",
   "xHandle": "",
@@ -40,8 +41,11 @@
     "resetConfirm": "Clear saved positions and sizes?",
     "resetYes": "Reset",
     "resetNo": "Cancel",
-    "empty": "Nothing to show with these settings.",
-    "loadError": "The board could not be loaded.",
-    "emptyBoard": "No posts yet."
+    "empty": "Nothing to show yet",
+    "emptyAction": "Turn on a source in Settings",
+    "loadError": "Could not load posts",
+    "retry": "Retry",
+    "recenter": "Recenter",
+    "emptyBoard": "Nothing to show yet"
   }
 }

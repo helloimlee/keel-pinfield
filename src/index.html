@@ -21,17 +21,41 @@
     <meta name="twitter:image:alt" content="Pinfield" />
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180" />
     <link rel="stylesheet" href="css/journal.css" />
   </head>
   <body>
     <a class="skip" href="#board">Skip to content</a>
     <header class="top">
-      <h1 id="brand" data-ui-label="brand">Pinfield</h1>
+      <h1 id="brand">
+        <img class="brand-logo brand-logo-light" src="brand/logo-lockup.svg" alt="Pinfield" />
+        <img class="brand-logo brand-logo-dark" src="brand/logo-lockup-givre.svg" alt="" aria-hidden="true" />
+        <span class="brand-text">Pinfield</span>
+      </h1>
       <p class="updated" id="issue-updated"></p>
     </header>
     <div class="viewport" id="viewport">
       <main class="world" id="board" tabindex="-1"></main>
     </div>
+    <div class="status" id="status" data-state="loading">
+      <p class="sr-only" id="status-live">Loading</p>
+      <div class="skeletons" aria-hidden="true">
+        <div class="skeleton s1"></div>
+        <div class="skeleton s2"></div>
+        <div class="skeleton s3"></div>
+        <div class="skeleton s4"></div>
+        <div class="skeleton s5"></div>
+      </div>
+      <div class="status-center">
+        <svg class="mark-anim" viewBox="0 0 100 100" aria-hidden="true"></svg>
+        <img class="status-field" src="brand/field.svg" alt="" />
+        <svg class="mark-still" viewBox="0 0 100 100" aria-hidden="true"></svg>
+        <p class="status-title" id="status-title"></p>
+        <button type="button" id="status-action" hidden>Turn on a source in Settings</button>
+      </div>
+    </div>
+    <button type="button" id="recenter" data-ui-label="recenter" hidden>Recenter</button>
     <div class="tools">
       <button type="button" id="auto-arrange" data-ui-label="arrangeLabel" data-ui-tip="arrangeTip" aria-label="Arrange" data-tip="Arrange">
         <svg viewBox="0 0 16 16" aria-hidden="true">

@@ -26,6 +26,47 @@ function ratioOf(media) {
   return "4 / 5"
 }
 
+function markBroken(frame, el) {
+  frame.classList.remove("is-loading")
+  frame.classList.add("is-broken")
+  el.removeAttribute("src")
+  el.removeAttribute("srcset")
+}
+
+function watchStill(frame, img) {
+  const ready = () => frame.classList.remove("is-loading")
+  if (!img.getAttribute("src")) {
+    markBroken(frame, img)
+    return
+  }
+  if (img.complete && img.naturalWidth > 0) {
+    ready()
+    return
+  }
+  if (img.complete) {
+    markBroken(frame, img)
+    return
+  }
+  img.addEventListener("load", ready)
+  img.addEventListener("error", () => markBroken(frame, img))
+}
+
+function frameStill(img) {
+  const frame = document.createElement("div")
+  frame.className = "media-frame is-loading"
+  frame.appendChild(img)
+  watchStill(frame, img)
+  return frame
+}
+
+function frameVideo(video) {
+  const frame = document.createElement("div")
+  frame.className = "media-frame"
+  frame.appendChild(video)
+  video.addEventListener("error", () => markBroken(frame, video))
+  return frame
+}
+
 function fillImage(img, media, eager) {
   img.alt = ""
   img.draggable = false
@@ -37,10 +78,7 @@ function fillImage(img, media, eager) {
   }
   img.loading = eager ? "eager" : "lazy"
   if (eager) img.fetchPriority = "high"
-  img.src = media.src || ""
-  img.addEventListener("error", () => {
-    img.classList.add("is-broken")
-  })
+  if (media.src) img.src = media.src
 }
 
 function renderVideo(media, label) {
@@ -78,16 +116,16 @@ function renderSolo(item, eager) {
   const media = item.media[0]
   const frame = document.createElement("div")
   frame.className = "solo"
-  if (playableMedia(media)) frame.appendChild(renderVideo(media, accessLabel(item)))
-  else frame.appendChild(renderStill(media, eager.count > 0 && eager.count--))
+  if (playableMedia(media)) frame.appendChild(frameVideo(renderVideo(media, accessLabel(item))))
+  else frame.appendChild(frameStill(renderStill(media, eager.count > 0 && eager.count--)))
   return frame
 }
 
 function renderCell(media, item, eager) {
   const cell = document.createElement("div")
   cell.className = "cell"
-  if (playableMedia(media)) cell.appendChild(renderVideo(media, accessLabel(item)))
-  else cell.appendChild(renderStill(media, eager.count > 0 && eager.count--))
+  if (playableMedia(media)) cell.appendChild(frameVideo(renderVideo(media, accessLabel(item))))
+  else cell.appendChild(frameStill(renderStill(media, eager.count > 0 && eager.count--)))
   return cell
 }
 
