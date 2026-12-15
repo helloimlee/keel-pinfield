@@ -12,6 +12,7 @@ export const PILE_DY = 5
 export const PILE_GAP = 72
 
 export const MEDIA_GROUPS = [
+  { id: "reel", label: "Instagram Reels" },
   { id: "video", label: "Videos" },
   { id: "gif", label: "GIF" },
   { id: "image", label: "Images" },
@@ -74,6 +75,7 @@ export function clampCardWidth(value, fallback) {
 }
 
 export function mediaKind(item) {
+  if (item?.kind === "reel") return "reel"
   const media = item?.media || []
   if (!media.length) return "text"
   if (media.length > 1) return "multi"
