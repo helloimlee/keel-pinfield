@@ -1,7 +1,7 @@
 const threadHosts = new Set(["threads.com", "www.threads.com", "threads.net", "www.threads.net"])
 const instagramHosts = new Set(["instagram.com", "www.instagram.com"])
 export const STORAGE_KEY = "keel.pinfield.saved.v1"
-export const MAX_ITEMS = 250
+export const MAX_ITEMS = 1000
 
 export function parseLink(value) {
   if (typeof value !== "string" || value.length > 2048) return null
@@ -10,7 +10,11 @@ export function parseLink(value) {
   if (input.protocol !== "https:" || input.port || input.username || input.password) return null
   if (threadHosts.has(input.hostname)) {
     const m = /^\/@([a-zA-Z0-9_.]{1,64})\/post\/([a-zA-Z0-9_-]{1,64})\/?$/.exec(input.pathname)
-    if (!m) return null
+    if (!m) {
+      const share = /^\/share\/([a-zA-Z0-9_-]{1,128})\/?$/.exec(input.pathname)
+      if (!share) return null
+      return { id: "threads-share:" + share[1], source: "threads", handle: "", url: "https://www.threads.com/share/" + share[1] }
+    }
     const handle = m[1].toLowerCase(), code = m[2]
     return { id: "threads:" + code, source: "threads", handle, url: "https://www.threads.com/@" + handle + "/post/" + code }
   }
@@ -70,7 +74,7 @@ export function writeSaved(storage, items) {
 }
 
 export function toCanvasRecord(item) {
-  const sourceName = item.source === "instagram" ? "Instagram Reel" : "Threads post"
+  const sourceName = item.source === "instagram" ? "Instagram Reel" : item.id.startsWith("threads-share:") ? "Threads share link" : "Threads post"
   return {
     id: item.id, source: item.source, kind: item.source === "instagram" ? "reel" : "",
     url: item.url, added_at: item.addedAt,
