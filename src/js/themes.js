@@ -23,7 +23,7 @@ export function keywordHits(haystack, keyword) {
   return pattern.test(haystack)
 }
 
-const OTHER = { id: "other", label: "Autre" }
+const OTHER = { id: "other", label: "Other" }
 
 export function classifyItem(item, themes) {
   const list = Array.isArray(themes) ? themes : []

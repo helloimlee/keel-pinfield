@@ -98,7 +98,3 @@ Cards can be dragged. Drag empty space to pan, and pinch or use the buttons to z
 The gear opens settings, saved for that visitor: appearance (light, dark, or the system setting), likes, X, Threads, autoplay, and reduced animation. Reduced animation also follows the operating system unless you turn the switch on. Reset layout asks before it clears saved positions and sizes. The fullscreen button uses the Fullscreen API, including the WebKit-prefixed calls Safari on Mac still needs. The icon switches when you enter or leave, including when you press Escape. The button is hidden when the browser cannot do it, such as Safari on iPhone.
 
 Sample posts and the drawings in `media/sample/` are fake. Replace them by fetching, or by editing the files under `data/sample/`.
-
-## En français
-
-Pinfield est un tableau blanc pour les posts que vous enregistrez. Copiez `.env.example` vers `.env`, réglez `pinfield.config.json`, puis lancez `npm install`, `npm run fetch` et `npm run dev`. `npm run build` produit le site statique dans `dist/`. Les jetons X restent dans les variables d’environnement, jamais dans le dépôt. Le bouton engrenage ouvre les réglages (apparence, j’aime, sources, lecture automatique, animations). Le bouton plein écran agrandit toute la page. Les thèmes se règlent dans `data/themes.json`.
