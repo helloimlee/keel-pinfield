@@ -22,6 +22,21 @@ export function parseLink(value) {
   return null
 }
 
+// Fragments are not sent to the site server. Never fetch the shared URL.
+export function readShareFragment(hash) {
+  if (!hash.startsWith("#save=")) return null
+  if (hash.length > 12000) return []
+  let decoded
+  try { decoded = decodeURIComponent(hash.slice(6)) } catch { return [] }
+  const candidates = decoded.match(/https:\/\/[^\s<>"']+/gi) ?? []
+  const links = new Map()
+  for (const candidate of candidates.slice(0, 25)) {
+    const link = parseLink(candidate.replace(/[),.;!?\]]+$/, ""))
+    if (link && !links.has(link.id)) links.set(link.id, link.url)
+  }
+  return [...links.values()]
+}
+
 function cleanNote(value) {
   return typeof value === "string" ? value.trim().slice(0, 500) : ""
 }
