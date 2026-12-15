@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Pinfield</title>
+    <meta name="description" content="A quiet board of the posts you saved." />
+    <meta property="og:title" content="Pinfield" />
+    <meta property="og:description" content="A quiet board of the posts you saved." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Pinfield" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Pinfield" />
+    <meta name="twitter:description" content="A quiet board of the posts you saved." />
+    <meta name="twitter:image" content="og.png" />
+    <meta name="twitter:image:alt" content="Pinfield" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/journal.css" />
+  </head>
+  <body>
+    <a class="skip" href="#board">Skip to content</a>
+    <header class="top">
+      <h1 id="brand" data-ui-label="brand">Pinfield</h1>
+      <p class="updated" id="issue-updated"></p>
+    </header>
+    <div class="viewport" id="viewport">
+      <main class="world" id="board" tabindex="-1"></main>
+    </div>
+    <div class="tools">
+      <button type="button" id="auto-arrange" data-ui-label="arrangeLabel" data-ui-tip="arrangeTip" aria-label="Arrange" data-tip="Arrange">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="5" height="5" rx="1"></rect>
+          <rect x="9.5" y="1.5" width="5" height="5" rx="1"></rect>
+          <rect x="1.5" y="9.5" width="5" height="5" rx="1"></rect>
+          <rect x="9.5" y="9.5" width="5" height="5" rx="1"></rect>
+        </svg>
+      </button>
+      <button type="button" id="sort-type" data-ui-label="sortLabel" data-ui-tip="sortTip" aria-label="Sort by media type" data-tip="Sort by type">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M2 4h12M2 8h8M2 12h10"></path>
+        </svg>
+      </button>
+      <button type="button" id="stack-theme" data-ui-label="stackLabel" data-ui-tip="stackTip" aria-label="Stack by theme" data-tip="By theme">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M8 2.2 2.2 5.4 8 8.6l5.8-3.2L8 2.2Z"></path>
+          <path d="M2.2 8 8 11.2 13.8 8"></path>
+          <path d="M2.2 10.6 8 13.8l5.8-3.2"></path>
+        </svg>
+      </button>
+      <button type="button" id="settings" data-ui-label="settingsLabel" data-ui-tip="settingsTip" aria-label="Settings" data-tip="Settings">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="8" cy="8" r="2.1"></circle>
+          <path d="M8 1.7v1.7M8 12.6v1.7M1.7 8h1.7M12.6 8h1.7M3.4 3.4l1.2 1.2M11.4 11.4l1.2 1.2M12.6 3.4l-1.2 1.2M4.6 11.4l-1.2 1.2"></path>
+        </svg>
+      </button>
+      <button type="button" id="fullscreen" data-ui-label="fullscreenEnter" data-ui-tip="fullscreenEnter" aria-label="Full screen" data-tip="Full screen">
+        <svg class="icon-enter" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M6 2.5H2.5V6M10 2.5h3.5V6M13.5 10v3.5H10M2.5 10v3.5H6"></path>
+        </svg>
+        <svg class="icon-exit" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M6 6H2.5M6 6V2.5M10 6h3.5M10 6V2.5M10 10h3.5M10 10v3.5M6 10H2.5M6 10v3.5"></path>
+        </svg>
+      </button>
+      <span class="tools-split" aria-hidden="true"></span>
+      <button type="button" id="zoom-out" data-ui-label="zoomOut" data-ui-tip="zoomOut" aria-label="Zoom out" data-tip="Zoom out">−</button>
+      <button type="button" id="zoom-in" data-ui-label="zoomIn" data-ui-tip="zoomIn" aria-label="Zoom in" data-tip="Zoom in">+</button>
+      <button type="button" id="reset-layout" data-ui-label="resetLabel" data-ui-tip="resetTip" aria-label="Reset layout" data-tip="Reset">↺</button>
+    </div>
+    <noscript>
+      <p class="notice">Pinfield draws the board in the browser. Enable JavaScript to see it.</p>
+    </noscript>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,198 @@
+[
+  {
+    "id": "sample-01",
+    "url": "https://example.com/pin/sample-01",
+    "author": {
+      "name": "North Studio",
+      "handle": "northstudio"
+    },
+    "created_at": "2026-06-12T10:00:00.000Z",
+    "added_at": "2026-06-12T10:00:00.000Z",
+    "text": "A quiet interface is a design system you can feel. Typography, spacing, and one soft shadow.",
+    "title": "",
+    "lang": "en",
+    "media": [],
+    "quoted": null,
+    "links": [],
+    "metrics": {},
+    "kind": "text"
+  },
+  {
+    "id": "sample-02",
+    "url": "https://example.com/pin/sample-02",
+    "author": {
+      "name": "Kelp Type",
+      "handle": "kelp.type"
+    },
+    "created_at": "2026-06-06T10:00:00.000Z",
+    "added_at": "2026-06-06T10:00:00.000Z",
+    "text": "The typescript in this repo finally typechecks. Small functions, fewer layers, and a javascript helper beside it.",
+    "title": "",
+    "lang": "en",
+    "media": [],
+    "quoted": null,
+    "links": [],
+    "metrics": {},
+    "kind": "text"
+  },
+  {
+    "id": "sample-03",
+    "url": "https://example.com/pin/sample-03",
+    "author": {
+      "name": "Lowland",
+      "handle": "lowland"
+    },
+    "created_at": "2026-06-07T10:00:00.000Z",
+    "added_at": "2026-06-07T10:00:00.000Z",
+    "text": "An agent that drafts, then waits. The prompt is the product, and the model is just an llm.",
+    "title": "",
+    "lang": "en",
+    "media": [],
+    "quoted": null,
+    "links": [],
+    "metrics": {},
+    "kind": "text"
+  },
+  {
+    "id": "sample-04",
+    "url": "https://example.com/pin/sample-04",
+    "author": {
+      "name": "Paper Mill",
+      "handle": "paper.mill"
+    },
+    "created_at": "2026-06-11T10:00:00.000Z",
+    "added_at": "2026-06-11T10:00:00.000Z",
+    "text": "A concept art study for a calm landscape. Color first, detail later.",
+    "title": "",
+    "lang": "en",
+    "media": [
+      {
+        "type": "photo",
+        "src": "media/sample/still.png",
+        "url": "",
+        "width": 960,
+        "height": 640,
+        "alt": "Layered green fields"
+      }
+    ],
+    "quoted": null,
+    "links": [],
+    "metrics": {},
+    "kind": "photo"
+  },
+  {
+    "id": "sample-05",
+    "url": "https://example.com/pin/sample-05",
+    "author": {
+      "name": "Harbor",
+      "handle": "harbor.css"
+    },
+    "created_at": "2026-06-09T10:00:00.000Z",
+    "added_at": "2026-06-09T10:00:00.000Z",
+    "text": "Four frames from a wallpaper study. Nothing here is a photograph of a person.",
+    "title": "",
+    "lang": "en",
+    "media": [
+      {
+        "type": "photo",
+        "src": "media/sample/grid-1.png",
+        "url": "",
+        "width": 640,
+        "height": 640,
+        "alt": "Color study 1"
+      },
+      {
+        "type": "photo",
+        "src": "media/sample/grid-2.png",
+        "url": "",
+        "width": 640,
+        "height": 640,
+        "alt": "Color study 2"
+      },
+      {
+        "type": "photo",
+        "src": "media/sample/grid-3.png",
+        "url": "",
+        "width": 640,
+        "height": 640,
+        "alt": "Color study 3"
+      },
+      {
+        "type": "photo",
+        "src": "media/sample/grid-4.png",
+        "url": "",
+        "width": 640,
+        "height": 640,
+        "alt": "Color study 4"
+      }
+    ],
+    "quoted": null,
+    "links": [],
+    "metrics": {},
+    "kind": "photo"
+  },
+  {
+    "id": "sample-06",
+    "url": "https://example.com/pin/sample-06",
+    "author": {
+      "name": "Harbor",
+      "handle": "harbor.css"
+    },
+    "created_at": "2026-06-10T10:00:00.000Z",
+    "added_at": "2026-06-10T10:00:00.000Z",
+    "text": "A short animation loop for a loading mark. It plays in the card.",
+    "title": "",
+    "lang": "en",
+    "media": [
+      {
+        "type": "animated_gif",
+        "src": "media/sample/poster.png",
+        "url": "",
+        "video_url": "media/sample/loop.mp4",
+        "width": 320,
+        "height": 320,
+        "alt": "A circle moving across a green square"
+      }
+    ],
+    "quoted": null,
+    "links": [],
+    "metrics": {},
+    "kind": "photo"
+  },
+  {
+    "id": "sample-07",
+    "url": "https://example.com/pin/sample-07",
+    "author": {
+      "name": "Small Foundry",
+      "handle": "smallfoundry"
+    },
+    "created_at": "2026-06-05T10:00:00.000Z",
+    "added_at": "2026-06-05T10:00:00.000Z",
+    "text": "We shipped a tiny saas for notes. A founder note: no pitch deck, just the produit.",
+    "title": "",
+    "lang": "en",
+    "media": [],
+    "quoted": null,
+    "links": [],
+    "metrics": {},
+    "kind": "text"
+  },
+  {
+    "id": "sample-08",
+    "url": "https://example.com/pin/sample-08",
+    "author": {
+      "name": "Menu Bar",
+      "handle": "menu.bar"
+    },
+    "created_at": "2026-06-04T10:00:00.000Z",
+    "added_at": "2026-06-04T10:00:00.000Z",
+    "text": "A macos menu bar application for focus. The app stays out of the way.",
+    "title": "",
+    "lang": "en",
+    "media": [],
+    "quoted": null,
+    "links": [],
+    "metrics": {},
+    "kind": "text"
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "order": ["agents", "design", "dev", "product", "tools", "image", "other"],
+  "themes": [
+    {
+      "id": "image",
+      "label": "Image & vidéo générative",
+      "keywords": ["midjourney", "kling", "runway", "runwayml", "sora", "pika", "comfyui", "comfy ui", "stable diffusion", "ideogram", "flux", "hunyuan", "seedance", "hailuo", "openart", "fal.ai", "fal mcp", "dream machine", "text-to-video", "text to video", "image-to-video", "concept art", "art director", "gen-3", "vidu", "leonardo.ai"]
+    },
+    {
+      "id": "design",
+      "label": "Design & UI",
+      "keywords": ["figma", "ui", "ux", "typography", "typographie", "design system", "interface", "wallpaper", "branding", "logo", "dribbble", "design", "animation", "css", "mise en page"]
+    },
+    {
+      "id": "dev",
+      "label": "Dev & code",
+      "keywords": ["github", "typescript", "javascript", "threejs", "three.js", "python", "react", "swift", "rust", "c++", "developer", "software engineer", "ingenieur", "code", "api", "repo", "frontend", "backend", "devops", "shader", "webgl"]
+    },
+    {
+      "id": "product",
+      "label": "Produit & startups",
+      "keywords": ["startup", "saas", "product hunt", "founder", "co-founded", "cofounded", "co-founder", "series a", "produit", "ai-native", "go to market", "yc"]
+    },
+    {
+      "id": "tools",
+      "label": "Outils & apps",
+      "keywords": ["macos", "ios", "iphone", "mac app", "app store", "notion", "raycast", ".app", "application", "outil", "outils"]
+    },
+    {
+      "id": "agents",
+      "label": "IA & agents",
+      "keywords": ["agent", "agents", "llm", "gpt", "chatgpt", "openai", "anthropic", "claude", "gemini", "llama", "cursor.com", "mcp", "codex", "prompt", "ia", "ai", "astra", "intelligence artificielle", "machine learning"]
+    },
+    {
+      "id": "other",
+      "label": "Autre",
+      "keywords": []
+    }
+  ]
+}

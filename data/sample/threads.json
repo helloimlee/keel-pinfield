@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-06-08T10:00:00.000Z",
+  "items": [
+    {
+      "url": "https://example.com/threads/field-note",
+      "author_name": "Field Note",
+      "author_handle": "fieldnote",
+      "date": "2026-06-08T09:00:00.000Z",
+      "added_at": "2026-06-08T10:00:00.000Z",
+      "text": "A public build log. One interface, one screen at a time.",
+      "source": "threads",
+      "media": [
+        {
+          "type": "photo",
+          "src": "media/sample/thread.png",
+          "width": 800,
+          "height": 800,
+          "alt": "A sketched note card"
+        }
+      ]
+    }
+  ]
+}
