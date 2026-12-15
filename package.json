@@ -2,13 +2,13 @@
   "name": "pinfield",
   "private": true,
   "version": "1.0.0",
-  "description": "A quiet board for posts you saved on X and Threads.",
+  "description": "A private local board for Threads posts and Instagram Reels.",
   "type": "module",
   "scripts": {
-    "fetch": "node scripts/fetch.mjs",
     "build": "node scripts/build.mjs",
     "dev": "node scripts/dev.mjs",
-    "start": "node scripts/dev.mjs"
+    "start": "node scripts/dev.mjs",
+    "test": "node --test"
   },
   "engines": {
     "node": ">=18"
