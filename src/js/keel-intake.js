@@ -1,4 +1,4 @@
-import { importRecords, readSaved, STORAGE_KEY, writeSaved } from "./keel-data.js"
+import { importRecords, readSaved, readShareFragment, STORAGE_KEY, writeSaved } from "./keel-data.js"
 
 export function mountIntake(onChange) {
   const drawer = document.querySelector("#intake")
@@ -172,5 +172,22 @@ export function mountIntake(onChange) {
   window.addEventListener("storage", event => {
     if (event.key === STORAGE_KEY || event.key === null) refresh()
   })
+  function receiveSharedLink() {
+    const links = readShareFragment(location.hash)
+    if (links === null) return
+    history.replaceState(history.state, "", location.pathname + location.search)
+    // Preserve an unsaved draft if another item was shared into this tab.
+    if (links.length) {
+      urls.value = [urls.value.trim(), ...links].filter(Boolean).join("\n").slice(0, 25000)
+      editing = ""
+    }
+    if (!drawer.open) drawer.showModal()
+    feedback.textContent = links.length
+      ? "Link ready. Add a note if you like, then tap Save to board."
+      : "Couldn’t read that link. Open the original post or Reel and copy its full link."
+    urls.focus()
+  }
   refresh()
+  receiveSharedLink()
+  window.addEventListener("hashchange", receiveSharedLink)
 }
