@@ -29,10 +29,15 @@ const types = {
 
 createServer((request, response) => {
   const url = new URL(request.url || "/", "http://127.0.0.1")
-  let relative = decodeURIComponent(url.pathname)
+  let relative
+  try { relative = decodeURIComponent(url.pathname) } catch {
+    response.writeHead(400)
+    response.end("Bad request")
+    return
+  }
   if (relative.endsWith("/")) relative += "index.html"
   const file = path.normalize(path.join(dist, relative))
-  if (!file.startsWith(dist) || !existsSync(file)) {
+  if (!file.startsWith(dist + path.sep) || !existsSync(file)) {
     response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8", "Referrer-Policy": "no-referrer" })
     response.end("Not found")
     return
@@ -44,5 +49,5 @@ createServer((request, response) => {
   })
   createReadStream(file).pipe(response)
 }).listen(port, "127.0.0.1", () => {
-  console.log(`Pinfield is at http://127.0.0.1:${port}/`)
+  console.log(`Keel Board is at http://127.0.0.1:${port}/`)
 })
