@@ -27,7 +27,7 @@ import { installMotion, renderCard } from "./render.js"
 import { motionReduced } from "./settings.js"
 import { themeOrder } from "./themes.js"
 
-const STORE = "pinfield.board.v1"
+const STORE = "keel.pinfield.board.v1"
 
 export function clearStoredLayout() {
   try {
