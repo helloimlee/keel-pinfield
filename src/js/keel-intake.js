@@ -1,4 +1,4 @@
-import { importRecords, readSaved, readShareFragment, STORAGE_KEY, writeSaved } from "./keel-data.js"
+import { importRecords, MAX_ITEMS, readSaved, readShareFragment, STORAGE_KEY, writeSaved } from "./keel-data.js"
 
 export function mountIntake(onChange) {
   const drawer = document.querySelector("#intake")
@@ -24,7 +24,7 @@ export function mountIntake(onChange) {
       label.href = item.url
       label.target = "_blank"
       label.rel = "noopener noreferrer"
-      label.textContent = item.note || (item.source === "threads" ? "Threads post by @" + item.handle : "Instagram Reel")
+      label.textContent = item.note || (item.source === "threads" ? (item.handle ? "Threads post by @" + item.handle : "Threads share link") : "Instagram Reel")
       const remove = document.createElement("button")
       remove.type = "button"
       remove.textContent = "Remove"
@@ -95,7 +95,7 @@ export function mountIntake(onChange) {
     feedback.textContent = [
       added ? added + " added" : "", duplicate ? duplicate + " already saved" : "",
       unsupported ? unsupported + " unsupported link(s). Use the full Threads post or Instagram Reel URL" : "",
-      full ? full + " over the 250-link limit" : "",
+      full ? full + " over the " + MAX_ITEMS + "-link limit" : "",
     ].filter(Boolean).join(". ") || "No links found."
     return added > 0
   }
