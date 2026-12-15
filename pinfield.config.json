@@ -1,15 +1,5 @@
 {
-  "title": "Pinfield",
-  "label": "Pinfield",
-  "mark": "logo",
-  "description": "A quiet board of the posts you saved.",
-  "xUserId": "",
-  "xHandle": "",
-  "bookmarkLimit": 30,
-  "likeLimit": 20,
-  "threads": true,
   "themes": "data/themes.json",
-  "schedule": "0 12 * * *",
   "labels": {
     "brand": "Pinfield",
     "arrangeLabel": "Arrange",
@@ -31,9 +21,7 @@
     "light": "Light",
     "dark": "Dark",
     "system": "System",
-    "showLikes": "Show likes",
     "sources": "Sources",
-    "sourceX": "X",
     "sourceThreads": "Threads",
     "reduceMotion": "Reduce animations",
     "resetLayout": "Reset layout",
@@ -42,9 +30,14 @@
     "resetNo": "Cancel",
     "empty": "Nothing to show yet",
     "emptyAction": "Turn on a source in Settings",
-    "loadError": "Could not load posts",
+    "loadError": "Couldn\u2019t load the board",
     "retry": "Retry",
     "recenter": "Recenter",
-    "emptyBoard": "Nothing to show yet"
-  }
+    "emptyBoard": "A board for what you notice",
+    "sourceInstagram": "Instagram Reels"
+  },
+  "title": "Keel Board",
+  "label": "Keel Board",
+  "description": "A private local board for Threads posts and Instagram Reels.",
+  "mark": "text"
 }
