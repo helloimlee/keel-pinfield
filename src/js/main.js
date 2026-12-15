@@ -1,12 +1,13 @@
 import { clearStoredLayout, mountBoard } from "./board.js"
 import { mountFullscreen } from "./fullscreen.js"
 import { paintMark } from "./mark.js"
-import { mergeItems, normalizeItem, unwrapFile, withLikes } from "./normalize.js"
+import { normalizeItem } from "./normalize.js"
+import { mountIntake } from "./keel-intake.js"
+import { toCanvasRecord } from "./keel-data.js"
 import { applyAppearance, configureSettings, mountSettings, readSettings, syncMotionClass, visibleItem } from "./settings.js"
-import { formatUpdateStamp } from "./text.js"
 import { classifyItem } from "./themes.js"
 
-configureSettings("pinfield.settings.v1")
+configureSettings("keel.pinfield.settings.v1")
 applyAppearance()
 syncMotionClass()
 paintMark(document.querySelector(".mark-anim"))
@@ -27,7 +28,7 @@ const FALLBACK_LABELS = {
   system: "System",
   showLikes: "Show likes",
   sources: "Sources",
-  sourceX: "X",
+  sourceInstagram: "Instagram Reels",
   sourceThreads: "Threads",
   reduceMotion: "Reduce animations",
   resetLayout: "Reset layout",
@@ -60,8 +61,8 @@ function showStatus(mode) {
   if (mode === "empty") {
     statusTitle.textContent = labels.emptyBoard || labels.empty
     statusAction.hidden = false
-    statusAction.dataset.action = "settings"
-    statusAction.textContent = labels.emptyAction
+    statusAction.dataset.action = allItems.length ? "settings" : "intake"
+    statusAction.textContent = allItems.length ? "Change source filters" : "Add your first links"
   } else if (mode === "error") {
     statusTitle.textContent = labels.loadError
     statusAction.hidden = false
@@ -139,46 +140,25 @@ async function start() {
     }
     labels = applyUi(ui)
 
-    let board
-    try {
-      board = await readFile("data/board.json")
-    } catch {
-      showStatus("error")
-      return
-    }
-
-    const books = unwrapFile(board.bookmarks || [])
-    const threads = board.threads === false ? { generated_at: null, items: [] } : unwrapFile(board.threads || [])
-    const likes = unwrapFile(board.likes || [])
-    const bookmarks = mergeItems(
-      books.items.map((item, index) => normalizeItem(item, "x", index)),
-      threads.items.map((item, index) => normalizeItem(item, "threads", index)),
-      board.bookmarkLimit,
-    )
-    const items = withLikes(
-      bookmarks,
-      likes.items.map((item, index) => normalizeItem(item, "like", index)),
-      board.likeLimit,
-    )
     try {
       themeFile = await readFile("data/themes.json")
     } catch {
       themeFile = { order: [], themes: [] }
     }
-    const themeList = Array.isArray(themeFile.themes) ? themeFile.themes : []
-    for (const item of items) {
-      const theme = classifyItem(item, themeList)
-      item.theme = theme.id
-      item.themeLabel = theme.label
-    }
-    const updateLabel = formatUpdateStamp(board.generated_at || "")
-    if (updateLabel && updatedEl) updatedEl.textContent = updateLabel
-    allItems = items
-    if (!allItems.length) {
-      showStatus("empty")
-      return
-    }
-    showBoard()
+    mountIntake(records => {
+      const themeList = Array.isArray(themeFile.themes) ? themeFile.themes : []
+      allItems = [...records].reverse().map((record, index) => {
+        const item = normalizeItem(toCanvasRecord(record), record.source, index)
+        const theme = classifyItem(item, themeList)
+        item.theme = theme.id
+        item.themeLabel = theme.label
+        return item
+      })
+      if (updatedEl) updatedEl.textContent = allItems.length
+        ? allItems.length + (allItems.length === 1 ? " saved link" : " saved links")
+        : "Private on this browser"
+      showBoard()
+    })
   } catch {
     showStatus("error")
   } finally {
@@ -199,7 +179,7 @@ function watchSettings() {
   mountSettings({
     labels,
     onChange(next) {
-      const filterChanged = next.showLikes !== previous.showLikes || next.showX !== previous.showX || next.showThreads !== previous.showThreads
+      const filterChanged = next.showInstagram !== previous.showInstagram || next.showThreads !== previous.showThreads
       previous = next
       if (filterChanged) showBoard()
     },
@@ -213,6 +193,7 @@ function watchSettings() {
 
 statusAction?.addEventListener("click", () => {
   if (statusAction.dataset.action === "retry") start()
+  else if (statusAction.dataset.action === "intake") document.querySelector("#intake-open")?.click()
   else {
     const button = document.querySelector("#settings")
     if (button && button.getAttribute("aria-expanded") !== "true") button.click()
