@@ -633,7 +633,6 @@ export function mountBoard(viewport, items, themeFile) {
 
   function onPointerDown(event) {
     if (event.button !== 0) return
-    if (event.target.closest(".play")) return
     suppressClick = false
     pointers.set(event.pointerId, { x: event.clientX, y: event.clientY })
     if (pointers.size >= 2) {
@@ -825,7 +824,6 @@ export function mountBoard(viewport, items, themeFile) {
     }
     const card = event.target.closest(".card")
     if (!card) return
-    if (event.target.closest(".play")) return
     if (event.target.closest(".handle")) {
       event.preventDefault()
       event.stopPropagation()
@@ -849,7 +847,6 @@ export function mountBoard(viewport, items, themeFile) {
   }, true)
 
   listen(world, "keydown", (event) => {
-    if (event.target.closest(".play")) return
     const card = event.target.closest(".card")
     if (!card || event.key !== "Enter") return
     event.preventDefault()
