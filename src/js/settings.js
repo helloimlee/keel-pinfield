@@ -1,7 +1,6 @@
 const DEFAULTS = {
   appearance: "system",
-  showLikes: true,
-  showX: true,
+  showInstagram: true,
   showThreads: true,
   reduceMotion: false,
 }
@@ -22,8 +21,7 @@ export function readSettings() {
     const appearance = stored.appearance === "light" || stored.appearance === "dark" ? stored.appearance : "system"
     const next = {
       appearance,
-      showLikes: stored.showLikes !== false,
-      showX: stored.showX !== false,
+      showInstagram: stored.showInstagram !== false,
       showThreads: stored.showThreads !== false,
       reduceMotion: stored.reduceMotion === true,
     }
@@ -59,9 +57,8 @@ export function syncMotionClass() {
 }
 
 export function visibleItem(item, settings = readSettings()) {
-  if (item.source === "like") return settings.showLikes && settings.showX
   if (item.source === "threads") return settings.showThreads
-  if (item.source === "x") return settings.showX
+  if (item.source === "instagram") return settings.showInstagram
   return true
 }
 
@@ -74,9 +71,8 @@ export function mountSettings({ labels, onChange, onReset }) {
     light: "Light",
     dark: "Dark",
     system: "System",
-    showLikes: "Show likes",
     sources: "Sources",
-    sourceX: "X",
+    sourceInstagram: "Instagram Reels",
     sourceThreads: "Threads",
     reduceMotion: "Reduce animations",
     resetLayout: "Reset layout",
@@ -121,15 +117,14 @@ export function mountSettings({ labels, onChange, onReset }) {
     return choice
   })
 
-  const likes = checkRow(text.showLikes)
   const sources = document.createElement("fieldset")
   const sourcesLegend = document.createElement("legend")
   sourcesLegend.textContent = text.sources
   const sourceRow = document.createElement("div")
   sourceRow.className = "source-row"
-  const sourceX = checkRow(text.sourceX)
+  const sourceInstagram = checkRow(text.sourceInstagram)
   const sourceThreads = checkRow(text.sourceThreads)
-  sourceRow.append(sourceX.label, sourceThreads.label)
+  sourceRow.append(sourceThreads.label, sourceInstagram.label)
   sources.append(sourcesLegend, sourceRow)
 
   const reduce = checkRow(text.reduceMotion)
@@ -152,7 +147,7 @@ export function mountSettings({ labels, onChange, onReset }) {
   confirmNo.textContent = text.resetNo
   confirm.append(confirmText, confirmYes, confirmNo)
 
-  panel.append(title, appearance, likes.label, sources, reduce.label, reset, confirm)
+  panel.append(title, appearance, sources, reduce.label, reset, confirm)
   document.body.appendChild(panel)
 
   function paint() {
@@ -162,8 +157,7 @@ export function mountSettings({ labels, onChange, onReset }) {
       choice.setAttribute("aria-checked", on ? "true" : "false")
       choice.classList.toggle("is-selected", on)
     }
-    likes.input.checked = settings.showLikes
-    sourceX.input.checked = settings.showX
+    sourceInstagram.input.checked = settings.showInstagram
     sourceThreads.input.checked = settings.showThreads
     reduce.input.checked = settings.reduceMotion
   }
@@ -216,8 +210,7 @@ export function mountSettings({ labels, onChange, onReset }) {
   for (const choice of choiceButtons) {
     choice.addEventListener("click", () => commit({ appearance: choice.dataset.value }))
   }
-  likes.input.addEventListener("change", () => commit({ showLikes: likes.input.checked }))
-  sourceX.input.addEventListener("change", () => commit({ showX: sourceX.input.checked }))
+  sourceInstagram.input.addEventListener("change", () => commit({ showInstagram: sourceInstagram.input.checked }))
   sourceThreads.input.addEventListener("change", () => commit({ showThreads: sourceThreads.input.checked }))
   reduce.input.addEventListener("change", () => commit({ reduceMotion: reduce.input.checked }))
   reset.addEventListener("click", () => {

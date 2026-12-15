@@ -204,6 +204,13 @@ export function renderCard(item, eager) {
   else if (item.media.length === 1) card.appendChild(renderSolo(item, eager))
   else {
     card.classList.add("is-text")
+    if (item.source === "instagram" || item.source === "threads") {
+      const badge = document.createElement("div")
+      badge.className = "keel-source"
+      badge.dataset.source = item.source
+      badge.textContent = item.source === "instagram" ? "Instagram Reel" : "Threads post"
+      card.appendChild(badge)
+    }
     card.appendChild(renderText(item))
   }
   if (item.media.length) addHandles(card)

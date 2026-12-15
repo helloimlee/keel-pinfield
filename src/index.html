@@ -3,22 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Pinfield</title>
-    <meta name="description" content="A quiet board of the posts you saved." />
-    <meta property="og:title" content="Pinfield" />
-    <meta property="og:description" content="A quiet board of the posts you saved." />
+    <title>Keel Board</title>
+    <meta name="description" content="A private local board for Threads posts and Instagram Reels." />
+    <meta property="og:title" content="Keel Board" />
+    <meta property="og:description" content="A private local board for Threads posts and Instagram Reels." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="og.png" />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Pinfield" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Pinfield" />
-    <meta name="twitter:description" content="A quiet board of the posts you saved." />
-    <meta name="twitter:image" content="og.png" />
-    <meta name="twitter:image:alt" content="Pinfield" />
+    <meta name="twitter:title" content="Keel Board" />
+    <meta name="twitter:description" content="A private local board for Threads posts and Instagram Reels." />
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
@@ -34,6 +27,7 @@
         <span class="brand-text">Pinfield</span>
       </h1>
       <p class="updated" id="issue-updated"></p>
+      <button type="button" class="intake-open" id="intake-open">Add links</button>
     </header>
     <div class="viewport" id="viewport">
       <main class="world" id="board" tabindex="-1"></main>
@@ -96,8 +90,32 @@
       <button type="button" id="zoom-in" data-ui-label="zoomIn" data-ui-tip="zoomIn" aria-label="Zoom in" data-tip="Zoom in">+</button>
       <button type="button" id="reset-layout" data-ui-label="resetLabel" data-ui-tip="resetTip" aria-label="Reset layout" data-tip="Reset">↺</button>
     </div>
+    <dialog id="intake" class="intake" aria-labelledby="intake-title">
+      <header>
+        <h2 id="intake-title">Save a reference</h2>
+        <button type="button" id="intake-close" aria-label="Close">×</button>
+      </header>
+      <p>Paste a copied Threads post or Instagram Reel link. Nothing is sent to Meta until you open the original.</p>
+      <form id="intake-form">
+        <label for="intake-links">Links (one per line)</label>
+        <textarea id="intake-links" rows="3" required maxlength="25000" spellcheck="false" autocapitalize="off"></textarea>
+        <label for="intake-note">Why you saved it <small>(optional)</small></label>
+        <textarea id="intake-note" rows="2" maxlength="500"></textarea>
+        <button type="submit">Save to board</button>
+      </form>
+      <p id="intake-feedback" role="status" aria-live="polite"></p>
+      <div class="intake-portable">
+        <label for="intake-file">Import a .txt link list or Keel JSON backup</label>
+        <input id="intake-file" type="file" accept=".txt,.json,text/plain,application/json" />
+        <button type="button" id="intake-backup" disabled>Export backup</button>
+      </div>
+      <p><a href="shortcut.html">Set up Save to Keel on iPhone</a></p>
+      <h3>Saved here</h3>
+      <p>Saved links and notes stay in this browser. Export a backup to move them or keep a copy.</p>
+      <ul id="intake-list"></ul>
+    </dialog>
     <noscript>
-      <p class="notice">Pinfield draws the board in the browser. Enable JavaScript to see it.</p>
+      <p class="notice">Keel draws the board in the browser. Enable JavaScript to see it.</p>
     </noscript>
     <script type="module" src="js/main.js"></script>
   </body>

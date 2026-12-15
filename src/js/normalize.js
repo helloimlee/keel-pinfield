@@ -150,13 +150,13 @@ function assignRole(item) {
 }
 
 export function normalizeItem(raw, fallbackSource, sourceIndex = 0) {
-  const source = raw.source === "threads" || raw.source === "x" || raw.source === "like" ? raw.source : fallbackSource
+  const source = raw.source === "instagram" || raw.source === "threads" || raw.source === "x" || raw.source === "like" ? raw.source : fallbackSource
   const handle = cleanHandle(raw.author?.handle || raw.author_handle || "")
   const name = decodeEntities(raw.author?.name || raw.author_name || "").trim()
-  const rawText = source === "threads"
+  const rawText = !raw.keelNote && source === "threads"
     ? cleanThreadText(raw.text || "", handle, name)
     : decodeEntities(raw.text || "")
-  const text = softenUrls(rawText).trim()
+  const text = raw.keelNote ? String(raw.text || "").trim() : softenUrls(rawText).trim()
   const links = (Array.isArray(raw.links) ? raw.links : [])
     .map((link) => (typeof link === "string" ? safeHttpUrl(link) : ""))
     .filter(Boolean)
@@ -274,7 +274,7 @@ export function namesOf(item) {
   const secondary = []
   if (!same && handle) secondary.push(`@${handle}`)
   if (item.dateLabel) secondary.push(item.dateLabel)
-  secondary.push(item.source === "threads" ? "Threads" : "X")
+  secondary.push(item.source === "threads" ? "Threads" : item.source === "instagram" ? "Instagram Reel" : "X")
   if (item.pure && item.motion === "video") secondary.push("Video")
   if (item.pure && item.motion === "gif") secondary.push("GIF")
   return { primary, secondary: secondary.join(" · ") }
@@ -283,6 +283,8 @@ export function namesOf(item) {
 export function accessLabel(item) {
   const { primary } = namesOf(item)
   const when = item.dateLabel ? `, ${item.dateLabel}` : ""
+  if (item.source === "instagram") return `Instagram Reel: ${item.text}`
+  if (item.source === "threads") return `Threads post by ${primary}: ${item.text}`
   if (item.role === "mosaic") return `Gallery by ${primary}${when}`
   if (item.video) return `Video by ${primary}${when}`
   if (item.media.length) return `Photo by ${primary}${when}`
